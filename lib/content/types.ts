@@ -15,6 +15,7 @@ export interface SiteConfig {
   url: string;
   links: SiteLink[];
   resumeHref: string | null;
+  verification: { google: string; bing: string };
 }
 
 export interface IntroContent {
@@ -134,6 +135,16 @@ export interface Project {
   tags: string[];
   href: string | null;
   visual: ProjectVisual;
+}
+
+export interface ProjectPage {
+  title: string;
+  description: string;
+  answer: string;
+  qa: { q: string; a: string }[];
+  credit?: string;
+  note?: string;
+  updated: string;
 }
 
 export interface LogEntry {

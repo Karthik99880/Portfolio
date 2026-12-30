@@ -1,6 +1,7 @@
 "use client";
 
-import type { Project } from "@/lib/content";
+import Link from "next/link";
+import { projectPages, type Project } from "@/lib/content";
 import { TagList } from "@/components/Tag";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useInView } from "@/components/toys/hooks";
@@ -53,21 +54,20 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <p className={styles.summary}>{project.summary}</p>
         <TagList items={project.tags} />
         <span className={styles.fact}>{project.fact}</span>
-        {external ? (
+        {external || projectPages[project.slug] ? (
           <div className={styles.linkRow}>
-            <a
-              href={project.href ?? "#"}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={styles.visit}
-            >
-              {project.href === null
-                ? "[Video link]"
-                : project.href.includes("github.com")
-                  ? "GitHub ↗"
-                  : "Live Demo ↗"}
-              {external ? <span className="sr-only"> {project.name} (opens in a new tab)</span> : null}
-            </a>
-            <span className={styles.note}>the toy is a stand-in, the link is the real thing</span>
+            {project.href ? (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.visit}>
+                {project.href.includes("github.com") ? "GitHub ↗" : "Live Demo ↗"}
+                <span className="sr-only"> {project.name} (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {projectPages[project.slug] ? (
+              <Link href={`/work/${project.slug}`} className={styles.more}>
+                How it works<span className="sr-only">: {project.name}</span>
+              </Link>
+            ) : null}
+            {external ? <span className={styles.note}>the toy is a stand-in, the link is the real thing</span> : null}
           </div>
         ) : null}
       </div>

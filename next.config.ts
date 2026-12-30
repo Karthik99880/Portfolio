@@ -16,6 +16,16 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "portfolio-three-lyart.vercel.app" }],
+        destination: "https://karthikbachu.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const headers = [
       { key: "X-Content-Type-Options", value: "nosniff" },

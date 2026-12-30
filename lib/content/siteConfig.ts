@@ -10,13 +10,14 @@ export const siteConfig: SiteConfig = {
   tagline: "Full-stack + Applied AI",
   description:
     "Software engineer building full-stack and applied-AI systems on a live healthcare platform: an LLM booking assistant, real-time features, and a 560-test automation suite.",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  // The one address search engines should list. next.config.ts redirects the other Vercel address here.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://karthikbachu.vercel.app",
   links: [
     { label: "GitHub ↗", href: "https://github.com/Karthik99880" },
     { label: "LinkedIn ↗", href: "https://www.linkedin.com/in/sai-venkata-karthik-bachu-986414274/" },
     { label: "Résumé PDF ↓", href: "/resume.pdf" },
   ],
   resumeHref: "/resume.pdf",
+  // Paste only the content="..." value of each tag from Search Console and Bing Webmaster Tools. Empty means no tag.
+  verification: { google: "", bing: "" },
 };

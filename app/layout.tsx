@@ -44,6 +44,10 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
   },
+  verification: {
+    ...(siteConfig.verification.google ? { google: siteConfig.verification.google } : {}),
+    ...(siteConfig.verification.bing ? { other: { "msvalidate.01": siteConfig.verification.bing } } : {}),
+  },
 };
 
 export const viewport: Viewport = {

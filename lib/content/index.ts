@@ -5,6 +5,7 @@ export { about } from "./about";
 export { education, experience, experienceHeading } from "./experience";
 export { tools, builds, skillsHeading } from "./skills";
 export { projects, projectsHeading } from "./projects";
+export { projectPages } from "./projectPages";
 export { achievements } from "./achievements";
 export { contact } from "./contact";
 export { heroLines, reaction } from "./reaction";

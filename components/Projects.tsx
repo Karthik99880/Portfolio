@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { projects, projectsHeading } from "@/lib/content";
+import Link from "next/link";
+import { projectPages, projects, projectsHeading } from "@/lib/content";
 import { SectionHead } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
 import styles from "./Projects.module.css";
@@ -29,6 +30,15 @@ export default function Projects() {
           ))}
         </div>
         <ProjectCard key={projects[current].slug} project={projects[current]} index={current} />
+        {/* Every project in plain HTML: the tabs above only render the open one. */}
+        <ul className={styles.index} aria-label="All projects">
+          {projects.map((p) => (
+            <li key={p.slug}>
+              {projectPages[p.slug] ? <Link href={`/work/${p.slug}`}>{p.name}</Link> : <span>{p.name}</span>}
+              <p>{p.summary}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
