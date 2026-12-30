@@ -107,7 +107,15 @@ export default async function ProjectPage({ params }: Props) {
                 <Link href="/" className="text-ink underline underline-offset-4 hover:text-accent">
                   {siteConfig.name}
                 </Link>
-                , {siteConfig.role.toLowerCase()} in {siteConfig.location}.{page.credit ? ` ${page.credit}` : ""}
+                , {siteConfig.role.toLowerCase()} in {siteConfig.location}.{" "}
+                {page.creditHref ? (
+                  <a href={page.creditHref} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4 hover:text-accent">
+                    {page.credit}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  page.credit
+                )}
               </p>
               {page.note ? <p className="m-0">{page.note}</p> : null}
             </div>

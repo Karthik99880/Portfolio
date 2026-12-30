@@ -143,6 +143,7 @@ export interface ProjectPage {
   answer: string;
   qa: { q: string; a: string }[];
   credit?: string;
+  creditHref?: string;
   note?: string;
   updated: string;
 }

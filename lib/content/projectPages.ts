@@ -11,8 +11,8 @@ export const projectPages: Record<string, ProjectPage> = {
       "Karthik's Pit Wall is an unofficial Formula 1 dashboard with live standings, constructor progress and the math on who can still win the title. It is my version of a dashboard first made by Anirudh Goel.",
     qa: [
       {
-        q: "What came from the original, and what did I add?",
-        a: "The race countdown, standings, calendar and ticker were my starting point. I added the title-fight math, a Strategy Room for tyres and race analysis, a team picker with its own garage page, and the scroll motion.",
+        q: "Is this an original project?",
+        a: "Not from scratch. It started from Anirudh Goel's Pit Wall dashboard, and this is my own version of it.",
       },
       {
         q: "How does it work out who can still win the title?",
@@ -36,14 +36,15 @@ export const projectPages: Record<string, ProjectPage> = {
     qa: [
       {
         q: "What was already there, and what did I add?",
-        a: "The hand-tracking interface was an open-source Three.js and MediaPipe project. I added the interactive globe, a HUD dashboard, a spatial sound engine and live weather.",
+        a: "The hand-tracking interface was Sagar Tamang's open-source ULTRON Orb UI, built with Three.js and MediaPipe. I added the interactive globe, a HUD dashboard, a spatial sound engine and live weather.",
       },
       {
         q: "Why rewrite the gesture pipeline?",
         a: "Gesture input fails the first time it lags. I rewrote the tracking so pinch-to-spin and two-hand zoom are more reliable.",
       },
     ],
-    credit: "Extends an open-source hand-tracking interface.",
+    credit: "Extends the open-source ULTRON Orb UI by Sagar Tamang.",
+    creditHref: "https://sagartamang.com/projects/ultron",
     updated: "2026-12-30",
   },
   "sdxl-studio": {
@@ -66,7 +67,7 @@ export const projectPages: Record<string, ProjectPage> = {
         a: "Inference is the slow part, so the web layer stays thin. Flask serves the pages, PyTorch does the work, and the upscaler runs as its own pass.",
       },
     ],
-    credit: "Co-built as a capstone project.",
+    credit: "Co-built as a team capstone with Qasim-1478 and DineshRangu.",
     updated: "2026-12-30",
   },
   "encrypted-chat": {
