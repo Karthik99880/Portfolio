@@ -124,7 +124,15 @@ export interface KopVisual {
   kind: "kop";
 }
 
-export type ProjectVisual = PitWallVisual | OrbVisual | SdxlVisual | CipherVisual | KopVisual;
+export interface LabVisual {
+  kind: "lab";
+}
+
+export interface FactoryVisual {
+  kind: "factory";
+}
+
+export type ProjectVisual = PitWallVisual | OrbVisual | SdxlVisual | CipherVisual | KopVisual | LabVisual | FactoryVisual;
 
 export interface Project {
   slug: string;
