@@ -10,6 +10,8 @@ import { OrbToy } from "@/components/toys/OrbToy";
 import { SdxlToy } from "@/components/toys/SdxlToy";
 import { ChatToy } from "@/components/toys/ChatToy";
 import { KopToy } from "@/components/toys/KopToy";
+import { LabToy } from "@/components/toys/LabToy";
+import { FactoryToy } from "@/components/toys/FactoryToy";
 import styles from "./Projects.module.css";
 
 function Toy({ project, active, reduced }: { project: Project; active: boolean; reduced: boolean }) {
@@ -25,6 +27,10 @@ function Toy({ project, active, reduced }: { project: Project; active: boolean; 
       return <ChatToy active={active} reduced={reduced} clients={visual.clients} initial={visual.plaintext} />;
     case "kop":
       return <KopToy reduced={reduced} />;
+    case "lab":
+      return <LabToy />;
+    case "factory":
+      return <FactoryToy />;
   }
 }
 

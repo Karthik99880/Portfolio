@@ -116,4 +116,50 @@ export const projectPages: Record<string, ProjectPage> = {
     note: "An unofficial fan project. Not affiliated with or endorsed by any club or league.",
     updated: "2026-12-30",
   },
+  "body-atlas": {
+    title: "Body Atlas: Your Lab Report on a 3D Body",
+    description:
+      "Open a lab report and see each result on a 3D body, with 93 common tests explained in plain English. Reports are read on your device, and it works offline.",
+    answer:
+      "Body Atlas turns a lab report into a guided 3D tour of the body. Open a PDF, scan or photo and it shows each result beside the lab's range, explained in plain English.",
+    qa: [
+      {
+        q: "Does the report leave your device?",
+        a: "No. Reading, checking and viewing all happen on your own device. The app is one HTML file, and it carries a rule that makes the browser block all network connections.",
+      },
+      {
+        q: "How does it read a scan or a photo?",
+        a: "PDF.js reads PDFs that contain text, and Tesseract.js reads text from pictures. Pictures can be misread, so each value is shown beside its line in the report, and you tick it before it is added.",
+      },
+      {
+        q: "What does it explain?",
+        a: "93 common blood and urine tests, each with its sources. It can also compare reports from different dates and print a one-page summary with your questions for a doctor.",
+      },
+    ],
+    note: "Not medical advice. The anatomy is illustrative, and the explanations haven't been reviewed by a clinician.",
+    updated: "2026-12-30",
+  },
+  "zod-task-factory": {
+    title: "Zod Task Factory: Agents That Build Features",
+    description:
+      "A Python pipeline where one coding agent writes tests, a second builds the feature for Zod, and anything that still fails after two repair rounds is dropped.",
+    answer:
+      "Zod Task Factory is a Python pipeline that gets coding agents to add new features to Zod, a popular TypeScript library, and keeps only the ones that pass every check.",
+    qa: [
+      {
+        q: "How does it know a feature works?",
+        a: "One agent writes the tests, and they must fail on plain Zod first. A second agent writes the feature. The pipeline then runs those tests and Zod's full test suite itself, and allows up to two repair rounds.",
+      },
+      {
+        q: "Which features made it through?",
+        a: "Five generated ones: a semver string format, requireOneOf for objects, maxDecimals and clamp for numbers, and oneOrMany, which accepts one value or a list and always returns a list.",
+      },
+      {
+        q: "What did it reject?",
+        a: "Two ideas, maxIssues and redact. Both add code that every Zod bundle includes, and both stayed over Zod's size limits after repairs. Redact missed by only 2 to 3 bytes.",
+      },
+    ],
+    credit: "Built with Dheeraj Kumar and Karthik Vallala for a hackathon in December 2026. I wrote the pipeline.",
+    updated: "2026-12-30",
+  },
 };

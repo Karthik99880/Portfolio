@@ -17,8 +17,8 @@ describe("content integrity", () => {
   });
 
   it("lists the résumé projects in résumé order, then newer ones, with a visual each", () => {
-    expect(projects.map((p) => p.slug)).toEqual(["pit-wall", "ultron-orb-ui", "sdxl-studio", "encrypted-chat", "kop-end"]);
-    for (const p of projects) expect(["pitwall", "orb", "sdxl", "cipher", "kop"]).toContain(p.visual.kind);
+    expect(projects.map((p) => p.slug)).toEqual(["pit-wall", "ultron-orb-ui", "sdxl-studio", "encrypted-chat", "kop-end", "body-atlas", "zod-task-factory"]);
+    for (const p of projects) expect(["pitwall", "orb", "sdxl", "cipher", "kop", "lab", "factory"]).toContain(p.visual.kind);
   });
 
   it("keeps the experience bullets dev-first, QA last", () => {

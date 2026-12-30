@@ -2,7 +2,7 @@ import type { Project, SectionHeading } from "./types";
 
 export const projectsHeading: SectionHeading = {
   kicker: "selected work",
-  heading: "Five things I built",
+  heading: "Seven things I built",
 };
 
 // Résumé order, résumé wording, condensed for a card, never embellished.
@@ -82,5 +82,27 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Vite"],
     href: "https://kop-wall.vercel.app/",
     visual: { kind: "kop" },
+  },
+  {
+    slug: "body-atlas",
+    name: "Body Atlas",
+    eyebrow: "3D health explainer · offline",
+    summary:
+      "Open a lab report and see each result on a 3D body, with 93 common blood and urine tests explained in plain English. Reports are read on your own device.",
+    fact: "GSAP · PDF.js · Tesseract.js · one HTML file",
+    tags: ["JavaScript", "Three.js", "Vite"],
+    href: "https://github.com/Karthik99880/body-atlas",
+    visual: { kind: "lab" },
+  },
+  {
+    slug: "zod-task-factory",
+    name: "Zod Task Factory",
+    eyebrow: "Coding agents · hackathon",
+    summary:
+      "A Python pipeline that gets coding agents to add features to Zod, a popular TypeScript library, and throws out anything that still fails after two repair rounds.",
+    fact: "Team of three · Codex or Claude Code · Harbor",
+    tags: ["Python", "TypeScript", "Docker"],
+    href: "https://github.com/Karthik99880/zod-task-factory",
+    visual: { kind: "factory" },
   },
 ];
