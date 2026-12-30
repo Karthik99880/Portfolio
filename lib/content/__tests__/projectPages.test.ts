@@ -12,6 +12,7 @@ describe("project pages", () => {
     expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length);
     expect(new Set(pages.map((p) => p.description)).size).toBe(pages.length);
     for (const p of pages) expect(p.qa.length).toBeGreaterThan(1);
+    for (const d of [siteConfig.description, ...pages.map((p) => p.description)]) expect(d.length).toBeLessThanOrEqual(160);
   });
 
   it("credits the original behind Pit Wall in the text and the credit line", () => {
