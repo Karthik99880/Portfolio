@@ -7,7 +7,8 @@ const list = "m-0 mt-3 flex list-none flex-col p-0 text-paper/85";
 const link = "inline-flex min-h-11 items-center min-[900px]:min-h-[36px] transition-colors duration-300 hover:text-leaf focus-visible:text-leaf";
 const nav = ["About", "Experience", "Skills", "Work"];
 
-export default function Footer() {
+// base is "/" on project pages, where the sections live on another page.
+export default function Footer({ base = "" }: { base?: "" | "/" }) {
   const external = /^https?:\/\//;
   return (
     <footer className="bg-ink pt-14 pb-8 text-paper">
@@ -24,7 +25,7 @@ export default function Footer() {
             <ul className={`${list} text-[15px]`}>
               {nav.map((n) => (
                 <li key={n}>
-                  <a href={`#${n.toLowerCase()}`} className={link}>
+                  <a href={`${base}#${n.toLowerCase()}`} className={link}>
                     {n}
                   </a>
                 </li>
@@ -52,9 +53,11 @@ export default function Footer() {
                 </a>
               </li>
               <li className="inline-flex min-h-[36px] items-center">{siteConfig.location}</li>
-              <li>
-                <ReactionLink className={`${link} font-mono text-[12px] tracking-[0.08em] text-leaf uppercase`}>{reaction.footerLink}</ReactionLink>
-              </li>
+              {base ? null : (
+                <li>
+                  <ReactionLink className={`${link} font-mono text-[12px] tracking-[0.08em] text-leaf uppercase`}>{reaction.footerLink}</ReactionLink>
+                </li>
+              )}
               <li>
                 <YnwaButton className={`${link} cursor-pointer font-mono text-[12px] tracking-[0.08em] text-leaf uppercase`}>YNWA</YnwaButton>
               </li>

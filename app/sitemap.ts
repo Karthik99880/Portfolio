@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/content/siteConfig";
+import { projectPages, projects, siteConfig } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteConfig.url, changeFrequency: "monthly", priority: 1 }];
+  const pages = projects
+    .filter((p) => projectPages[p.slug])
+    .map((p) => ({ url: `${siteConfig.url}/work/${p.slug}`, lastModified: projectPages[p.slug].updated }));
+  return [{ url: siteConfig.url }, ...pages];
 }

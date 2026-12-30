@@ -16,7 +16,7 @@ export default async function Opening() {
       <div className="container">
         <div className="grid items-center gap-x-12 gap-y-14 min-[900px]:grid-cols-[1.05fr_1fr]">
           <div>
-            <h1 id="opening-heading" className="display-xl display-name name-wobble text-ink">
+            <h1 id="opening-heading" aria-label={opening.name} className="display-xl display-name name-wobble text-ink">
               <HeroName name={opening.name} />
             </h1>
             <p className="lede mt-7 max-w-[34ch]">{opening.line}</p>

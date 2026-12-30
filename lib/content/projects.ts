@@ -12,7 +12,7 @@ export const projects: Project[] = [
     name: "Karthik's Pit Wall",
     eyebrow: "F1 dashboard · live",
     summary:
-      "A real-time Formula 1 dashboard: live standings, constructor progress tracking and a championship predictor, sourcing live data from the Jolpica/Ergast API.",
+      "My version of Anirudh Goel's Formula 1 dashboard: live standings, constructor progress tracking and a championship predictor, on live data from the Jolpica/Ergast API.",
     fact: "Radix UI · TanStack Query · SonarCloud CI · Vercel",
     tags: ["React", "TypeScript", "Vite"],
     href: "https://karthik-pit-wall.vercel.app/",
@@ -62,8 +62,8 @@ export const projects: Project[] = [
     name: "Encrypted Chat Application",
     eyebrow: "Systems · security",
     summary:
-      "A secure multi-client chat platform built from scratch on raw TCP sockets and multithreading, with AES encryption keeping every message private over an untrusted network.",
-    fact: "Raw TCP · multithreaded · AES end-to-end",
+      "A secure multi-client chat platform built from scratch on raw TCP sockets and multithreading, with AES encryption on the text of every message sent over the network.",
+    fact: "Raw TCP · multithreaded · AES on every message",
     tags: ["Java", "AES", "Sockets"],
     href: "https://github.com/Karthik99880/Server",
     visual: {
