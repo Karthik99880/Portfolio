@@ -6,7 +6,7 @@ export const projectPages: Record<string, ProjectPage> = {
   "pit-wall": {
     title: "Karthik's Pit Wall: F1 Standings Dashboard",
     description:
-      "An unofficial Formula 1 dashboard with live standings, constructor progress and a title-fight calculator. Karthik Bachu's version, based on Anirudh Goel's original.",
+      "An unofficial Formula 1 dashboard with live standings and a title-fight calculator. Karthik Bachu's version, based on Anirudh Goel's original.",
     answer:
       "Karthik's Pit Wall is an unofficial Formula 1 dashboard with live standings, constructor progress and the math on who can still win the title. It is my version of a dashboard first made by Anirudh Goel.",
     qa: [

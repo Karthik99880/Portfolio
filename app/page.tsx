@@ -11,7 +11,7 @@ import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Ynwa from "@/components/Ynwa";
-import { siteConfig } from "@/lib/content";
+import { experience, projects, siteConfig } from "@/lib/content";
 import { jsonLd } from "@/lib/jsonLd";
 
 // The canonical lives here, not in the layout, so project pages don't inherit the home address.
@@ -27,7 +27,11 @@ const profile = {
     "@type": "Person",
     name: siteConfig.name,
     alternateName: siteConfig.fullName,
-    jobTitle: siteConfig.role,
+    jobTitle: experience[0].title,
+    worksFor: { "@type": "Organization", name: experience[0].company },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "VIT-AP University" },
+    homeLocation: { "@type": "Place", name: siteConfig.location },
+    knowsAbout: [...new Set([...experience[0].tags, ...projects.flatMap((p) => p.tags)])],
     description: siteConfig.description,
     url: siteConfig.url,
     sameAs: siteConfig.links.map((l) => l.href).filter((h) => h.startsWith("https://")),

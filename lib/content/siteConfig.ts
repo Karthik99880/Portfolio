@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   location: "Hyderabad, India",
   tagline: "Full-stack + Applied AI",
   description:
-    "Software engineer building full-stack and applied-AI systems on a live healthcare platform: an LLM booking assistant, real-time features, and a 560-test automation suite.",
+    "Software engineer in Hyderabad building full-stack and applied AI on a live healthcare platform: an LLM booking assistant, real-time features and 560 tests.",
   // The one address search engines should list. next.config.ts redirects the other Vercel address here.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://karthikbachu.vercel.app",
   links: [
