@@ -19,5 +19,5 @@ export const siteConfig: SiteConfig = {
   ],
   resumeHref: "/resume.pdf",
   // Paste only the content="..." value of each tag from Search Console and Bing Webmaster Tools. Empty means no tag.
-  verification: { google: "DoYoonNsadExCPKo8NTf2qMac3zDdk-ZjftJg4LFImE", bing: "" },
+  verification: { google: "DoYoonNsadExCPKo8NTf2qMac3zDdk-ZjftJg4LFImE", bing: "0C8168E8AF78D78F4B6EBAC716A660C2" },
 };
