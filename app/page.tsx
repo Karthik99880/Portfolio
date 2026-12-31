@@ -16,7 +16,7 @@ import { jsonLd } from "@/lib/jsonLd";
 
 // The canonical lives here, not in the layout, so project pages don't inherit the home address.
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Full-Stack and Applied AI Engineer, Hyderabad`,
+  title: { absolute: siteConfig.headline },
   alternates: { canonical: "/" },
 };
 
@@ -38,10 +38,20 @@ const profile = {
   },
 };
 
+// Google reads the site name from this. https://developers.google.com/search/docs/appearance/site-names
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  alternateName: siteConfig.fullName,
+  url: `${siteConfig.url}/`,
+};
+
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(profile) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(website) }} />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-[12px] focus:text-paper"

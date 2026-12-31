@@ -8,6 +8,7 @@ export const siteConfig: SiteConfig = {
   email: "saivenkatakarthikb@gmail.com",
   location: "Hyderabad, India",
   tagline: "Full-stack + Applied AI",
+  headline: "Karthik Bachu | Full-Stack and Applied AI Engineer, Hyderabad",
   description:
     "Software engineer in Hyderabad building full-stack and applied AI on a live healthcare platform: an LLM booking assistant, real-time features and 560 tests.",
   // The one address search engines should list. next.config.ts redirects the other Vercel address here.

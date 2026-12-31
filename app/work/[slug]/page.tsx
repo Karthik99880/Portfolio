@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
@@ -38,6 +39,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project || !page) notFound();
 
   const others = projects.filter((p) => p.slug !== slug && projectPages[p.slug]);
+  const shot = project.visual.kind === "pitwall" ? project.visual.image : null;
   const isRepo = project.href?.includes("github.com");
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -90,6 +92,16 @@ export default async function ProjectPage({ params }: Props) {
             ) : null}
             <TagList items={project.tags} className="mt-9" />
             <p className="mt-3 mb-0 font-mono text-[12px] leading-[1.6] text-muted">{project.fact}</p>
+            {shot ? (
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                sizes="(max-width: 1000px) 92vw, 920px"
+                className="mt-12 h-auto w-full max-w-[920px] rounded-[6px] border border-line"
+              />
+            ) : null}
           </div>
           <div className="container flex flex-col gap-5 pb-[clamp(56px,8vw,96px)]">
             {page.qa.map(({ q, a }) => (

@@ -11,6 +11,8 @@ export interface SiteConfig {
   email: string;
   location: string;
   tagline: string;
+  /** What search results and link previews show for the home page. */
+  headline: string;
   description: string;
   url: string;
   links: SiteLink[];
