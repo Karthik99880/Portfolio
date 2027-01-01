@@ -91,8 +91,8 @@ export const builds: Build[] = [
     tools: ["py", "pytorch", "sdxl", "cuda", "flask"],
   },
   {
-    title: "A chat app that stays private on a hostile network",
-    why: "No framework, no shortcuts: raw TCP sockets, a thread per client, and AES on every message so the wire never carries plaintext.",
+    title: "A chat app that encrypts every message on the wire",
+    why: "No framework, no shortcuts: raw TCP sockets, a thread per client, and AES on the text of every message. The server holds the key too, so it is not end-to-end.",
     where: "Encrypted Chat Application",
     tools: ["java", "aes"],
   },
